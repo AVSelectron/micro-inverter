@@ -23,5 +23,22 @@ tau=1/(4*pi^2*fsw^2)
 
 Ll_tau=tau/Ce
 
-P=1/(fsw*Ls)*vpv*(1-d1)^2*(vpv-d1*Vout/n)
+%P=1/(fsw*Ls)*vpv*(1-d1)^2*(vpv-d1*Vout/n)
+
+LR_pu=.1;
+
+
+%Ls=vpv^2*(1-n*vpv/Vout*(1-LR_pu))^2*LR_pu/(P*fsw)
+
+Cs1=2.7e-9;
+Ls=.67e-6;
+Ii=3.64;
+I1=10.76;
+V2=76.8;
+tf=8.17e-8;
+wo=1/sqrt(2*Cs1*Ls)
+e=I1/wo*sin(wo*tf)-Ii*tf-2*Cs1*V2
+deltaI=I1*cos(wo*tf)-Ii
+
+
 
